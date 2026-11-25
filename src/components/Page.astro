@@ -1,0 +1,226 @@
+---
+import { Image } from 'astro:assets';
+import '../styles/global.css';
+import themeCoreRaw from '../lib/theme-core.js?raw';
+import { palette, cssText, DEFAULT_THEME } from '../lib/theme-core.js';
+import { LANGS, LANG_META, pick, type Lang, type T3 } from '../lib/i18n';
+import { UI } from '../data/ui';
+import { site } from '../data/site';
+import { projects, presets, harmonies } from '../data/content';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = UI[lang];
+const p = (v: T3) => pick(v, lang);
+const meta = LANG_META[lang];
+const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ''));
+
+// Default theme, rendered into the HTML so the first paint is already coloured.
+const initial = palette(DEFAULT_THEME);
+const initialStyle = cssText(initial.vars) + 'color-scheme:' + (initial.dark ? 'dark' : 'light');
+// Inline <head> script: applies a saved theme before first paint (no flash).
+const themeBoot = '(function(){' + themeCoreRaw.replace(/export\s*\{[^}]*\};?/, '') +
+  ';try{var s=JSON.parse(localStorage.getItem("ak-theme")||"null");if(!s)return;var q=palette(s),r=document.documentElement;for(var k in q.vars)r.style.setProperty(k,q.vars[k]);r.style.colorScheme=q.dark?"dark":"light";r.dataset.mode=q.dark?"dark":"light";}catch(e){}})();';
+
+const ICON = {
+  home: 'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z',
+  builds: 'm8 8-5 4 5 4M16 8l5 4-5 4M14 4l-4 16',
+  contact: 'M3 5h18v14H3zM3 5l9 8 9-8',
+};
+const dockKeys = ['home', 'builds', 'contact'] as const;
+
+const site_ = Astro.site;
+const abs = (path: string) => (site_ ? new URL(path, site_).href : undefined);
+const presetSwatch = (pr: (typeof presets)[number]) => {
+  const q = palette(pr);
+  return `background:linear-gradient(135deg, ${q.vars['--bg']} 0 48%, ${q.vars['--a1']} 48% 74%, ${q.vars['--a2']} 74%)`;
+};
+---
+<!doctype html>
+<html lang={meta.htmlLang} style={initialStyle} data-mode={initial.dark ? 'dark' : 'light'}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{t.metaTitle}</title>
+  <meta name="description" content={t.metaDescription} />
+  <meta name="theme-color" content={initial.vars['--bg']} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  {abs(meta.path) && <link rel="canonical" href={abs(meta.path)} />}
+  {site_ && LANGS.map((l) => <link rel="alternate" hreflang={LANG_META[l].htmlLang} href={abs(LANG_META[l].path)} />)}
+  {site_ && <link rel="alternate" hreflang="x-default" href={abs('/')} />}
+  <meta property="og:type" content="profile" />
+  <meta property="og:title" content={t.metaTitle} />
+  <meta property="og:description" content={t.metaDescription} />
+  <meta property="og:locale" content={meta.ogLocale} />
+  {abs(meta.path) && <meta property="og:url" content={abs(meta.path)} />}
+  <meta name="twitter:card" content="summary" />
+  <script is:inline set:html={themeBoot} />
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'Person', name: site.name,
+    sameAs: [site.links.linkedin, site.links.github],
+  })} />
+</head>
+<body>
+  <a class="skip" href="#main">{t.skip}</a>
+  <div class="ambient" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="dots"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#home">
+        <span class="brand-mark" aria-hidden="true">AK</span>
+        <span class="brand-name">Albert Kho</span>
+      </a>
+      <span class="spacer"></span>
+      <nav class="lang-pills" aria-label={t.language}>
+        {LANGS.map((l) => (
+          <a href={LANG_META[l].path} hreflang={LANG_META[l].htmlLang} lang={LANG_META[l].htmlLang} data-lang-link={l} aria-current={String(l === lang)}>{LANG_META[l].short}</a>
+        ))}
+      </nav>
+      <button class="theme-btn" type="button" data-open-theme aria-haspopup="dialog" aria-expanded="false" aria-controls="theme-sheet">
+        <span class="swatch" aria-hidden="true"></span>
+        <span>{t.theme}</span>
+        <span class="lang-tag" aria-hidden="true">{lang === 'zh' ? '中' : meta.short}</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+
+      <!-- Hero -->
+      <section id="home" class="hero" data-spy="home" aria-labelledby="hero-name">
+        <div>
+          <h1 id="hero-name">
+            <span class="grad">Albert</span>
+            <span class="line2">Kho</span>
+          </h1>
+          <p class="tagline">{t.tagline}</p>
+          <div class="cta-row">
+            <a class="btn btn-solid" href="#builds">{t.ctaWork}</a>
+            <a class="btn btn-ghost" href="#contact">{t.ctaContact}</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Builds -->
+      <section id="builds" class="section" data-spy="builds" aria-labelledby="h-builds">
+        <div class="section-head">
+          <h2 id="h-builds" class="section-title">{t.builds}</h2>
+        </div>
+        <ul class="project-list">
+          {projects.map((project) => (
+            <li class="project-row">
+              <div class="project-heading">
+                <span class="project-category">{p(project.kind)}</span>
+                <h3>{p(project.name)}</h3>
+                {project.image && <Image src={project.image} alt={p(project.imageAlt ?? '')} widths={[320, 640]} sizes="(min-width: 700px) 280px, 75vw" format="webp" class="project-shot" loading="lazy" />}
+              </div>
+              <div class="project-details">
+                <p>{p(project.body)}</p>
+                {project.stack && <div class="stack">{project.stack.map((name) => <span>{name}</span>)}</div>}
+                <div class="links">
+                  {project.links.map((link) => (
+                    <a class:list={['btn', link.primary ? 'btn-solid' : 'btn-ghost']} href={link.href} target="_blank" rel="noreferrer">{p(link.label)} <span aria-hidden="true">↗</span></a>
+                  ))}
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" class="section" data-spy="contact" aria-labelledby="h-contact">
+        <div class="contact-card">
+          <h2 id="h-contact">{t.contact}</h2>
+          <p>{t.contactSub}</p>
+          <div class="contact-row">
+            <a class="btn btn-on-ghost" href={site.links.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn btn-on-ghost" href={site.links.github} target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+        <p class="footer">{fill(t.footer, { date: p(site.updated) })}</p>
+      </section>
+    </div>
+  </main>
+
+  <nav class="dock" aria-label={t.navLabel}>
+    {dockKeys.map((k) => (
+      <a href={`#${k}`} data-key={k} aria-current={String(k === 'home')}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={ICON[k]} /></svg>
+        <span>{t.dock[k]}</span>
+      </a>
+    ))}
+  </nav>
+
+  <dialog id="theme-sheet" class="sheet" aria-labelledby="sheet-title">
+    <button class="sheet-scrim" type="button" data-close-theme tabindex="-1" aria-label={t.close}></button>
+    <div class="sheet-panel">
+      <span class="grabber" aria-hidden="true"></span>
+      <div class="sheet-head">
+        <div id="wheel" class="wheel" role="slider" tabindex="0" aria-label={t.wheelLabel} aria-valuemin="0" aria-valuemax="359" aria-valuenow={DEFAULT_THEME.hue}>
+          <span class="wheel-dot main"></span><span class="wheel-dot"></span><span class="wheel-dot"></span>
+        </div>
+        <div style="flex:1;min-width:0">
+          <h2 id="sheet-title" class="sheet-title">{t.themeTitle}</h2>
+          <p class="sheet-sub">{t.themeSub}</p>
+        </div>
+        <button class="icon-btn" type="button" data-close-theme aria-label={t.close}>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        </button>
+      </div>
+
+      <nav class="seg" aria-label={t.language}>
+        {LANGS.map((l) => (
+          <a href={LANG_META[l].path} hreflang={LANG_META[l].htmlLang} lang={LANG_META[l].htmlLang} data-lang-link={l} aria-current={String(l === lang)}>{LANG_META[l].long}</a>
+        ))}
+      </nav>
+
+      <div class="field">
+        <div class="field-top"><label for="r-hue">{t.hue}</label><output id="o-hue" for="r-hue" class="num">{DEFAULT_THEME.hue}°</output></div>
+        <input id="r-hue" class="range" type="range" min="0" max="359" step="1" value={DEFAULT_THEME.hue} />
+      </div>
+      <div class="field">
+        <div class="field-top"><label for="r-light">{t.light}</label><output id="o-light" for="r-light" data-light={t.lightWord} data-dark={t.darkWord} data-between={t.between}>{t.darkWord}</output></div>
+        <input id="r-light" class="range" type="range" min="0" max="100" step="1" value={DEFAULT_THEME.light} />
+      </div>
+      <div class="field">
+        <div class="field-top"><label for="r-vivid">{t.vivid}</label><output id="o-vivid" for="r-vivid" class="num">{DEFAULT_THEME.vivid}%</output></div>
+        <input id="r-vivid" class="range" type="range" min="0" max="100" step="1" value={DEFAULT_THEME.vivid} />
+      </div>
+
+      <div class="field">
+        <span class="group-label" id="lbl-harmony">{t.harmony}</span>
+        <div class="harmonies" role="group" aria-labelledby="lbl-harmony">
+          {harmonies.map((h) => (
+            <button class="harmony" type="button" data-harmony={h.id} aria-pressed={String(h.id === DEFAULT_THEME.harmony)}>
+              <span class="sw" aria-hidden="true"><i></i><i></i><i></i></span>{p(h.label)}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-top"><span class="group-label" id="lbl-presets">{t.presets}</span><button id="theme-reset" class="text-btn" type="button">{t.reset}</button></div>
+        <div class="presets" role="group" aria-labelledby="lbl-presets">
+          {presets.map((pr) => (
+            <button class="preset" type="button" data-preset={pr.id} data-hue={pr.hue} data-light={pr.light} data-vivid={pr.vivid} data-harmony-to={pr.harmony}>
+              <i aria-hidden="true" style={presetSwatch(pr)}></i>{p(pr.label)}
+            </button>
+          ))}
+        </div>
+      </div>
+
+    </div>
+  </dialog>
+
+  <script>
+    import '../scripts/theme-client';
+    import '../scripts/app';
+  </script>
+</body>
+</html>
