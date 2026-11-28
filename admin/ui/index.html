@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Portfolio editor · Albert Kho</title>
+  <link rel="stylesheet" href="/editor.css">
+  <script type="module" src="/editor.js"></script>
+</head>
+<body>
+  <header class="top"><div><span class="mark">AK</span><strong>Albert Kho</strong><span class="product">Portfolio editor</span></div>
+    <nav><a href="https://albertkho.com" target="_blank" rel="noreferrer">View website</a><a href="/cdn-cgi/access/logout">Sign out</a></nav>
+  </header>
+  <main>
+    <div class="titlebar"><div><h1>Projects</h1><p id="status" role="status">Loading your portfolio…</p></div>
+      <div class="actions"><button id="reload">Reload</button><button id="publish" class="primary" disabled>Publish changes</button></div>
+    </div>
+    <div class="workspace">
+      <aside><div class="listhead"><h2>Project list</h2><button id="add" disabled>+ Add project</button></div>
+        <ol id="projects" aria-label="Projects in display order"></ol>
+      </aside>
+      <section id="editor" aria-label="Project details"></section>
+    </div>
+  </main>
+</body>
+</html>

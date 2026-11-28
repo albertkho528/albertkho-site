@@ -1,0 +1,14 @@
+{
+  "name": "albertkho-portfolio-admin",
+  "main": "./worker.js",
+  "compatibility_date": "2026-04-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "ai": { "binding": "AI" },
+  "routes": [{ "pattern": "admin.albertkho.com", "custom_domain": true }],
+  "assets": {
+    "directory": "./ui",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  }
+}

@@ -13,7 +13,8 @@ Run `npm run build` to generate the site in `dist/`. Use `npm run preview` to in
 
 ## Editing the portfolio
 
-- Edit `projects` in `src/data/content.ts` to change a project’s category, description, buttons, or position. The list order applies to all three languages.
+- Use the private project editor to write an English entry, generate Indonesian and Chinese drafts, review, reorder, and publish. Follow the [admin setup guide](admin/SETUP.md) to connect Cloudflare Access and GitHub.
+- For repository edits, the catalog is `src/data/projects.json`. The list order applies to all three languages.
 - Store project screenshots in `src/assets/builds/`. Astro generates responsive WebP images during the build.
 - Edit navigation and interface translations in `src/data/ui.ts`, and profile links and the displayed update date in `src/data/site.ts`.
 - The theme presets are in `src/data/content.ts`. The color calculations are in `src/lib/theme-core.js`.
