@@ -55,7 +55,7 @@ async function github(env, edit, send) {
   if (!env.GITHUB_TOKEN) throw new Problem(503, 'GitHub access is not configured.');
   const options = {
     method: edit ? 'PUT' : 'GET',
-    redirect: 'error',
+    redirect: 'manual',
     headers: {
       Authorization: 'Bearer ' + env.GITHUB_TOKEN,
       Accept: 'application/vnd.github+json',
@@ -85,7 +85,7 @@ async function github(env, edit, send) {
   return {sha: data.sha, projects};
 }
 
-export function createHandler({keys = signingKeys, send = fetch} = {}) {
+export function createHandler({keys = signingKeys, send = (...args) => fetch(...args)} = {}) {
   return async function handle(request, env) {
     try {
       const url = new URL(request.url);
@@ -108,6 +108,9 @@ export function createHandler({keys = signingKeys, send = fetch} = {}) {
       for (const [name, value] of Object.entries(headers)) response.headers.set(name, value);
       return response;
     } catch (error) {
+      if (!(error instanceof Problem)) {
+        console.error('Portfolio backend error:', error.name, error.message);
+      }
       return json({error: error instanceof Problem ? error.message : 'Request interrupted. Reload to check the saved version.'},
         error instanceof Problem ? error.status : 502);
     }
