@@ -190,11 +190,5 @@
         "primary": true
       }
     ]
-  },
-  {
-    "name": "awd",
-    "kind": "awd",
-    "body": "awd",
-    "links": []
   }
 ]
