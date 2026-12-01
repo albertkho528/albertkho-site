@@ -216,12 +216,17 @@
     ],
     "links": [
       {
-        "href": "https://intikepri.com",
+        "href": "https://github.com/izayoilv/intikepri-static",
         "label": {
-          "en": "Visit site",
+          "en": "GitHub",
           "id": "Kunjungi",
           "zh": "访问网站"
         },
+        "primary": false
+      },
+      {
+        "href": "https://intikepri.com",
+        "label": "Visit site",
         "primary": true
       }
     ]
