@@ -56,12 +56,6 @@
       "id": "Riset kuantitatif",
       "zh": "量化研究"
     },
-    "image": "btc",
-    "imageAlt": {
-      "en": "Screenshot of the Bitcoin study’s code explorer, with a log-scale price chart",
-      "id": "Tangkapan layar code explorer studi Bitcoin, dengan grafik harga skala log",
-      "zh": "比特币研究代码浏览网站截图，含对数刻度价格图"
-    },
     "name": {
       "en": "Bitcoin risk–return predictability",
       "id": "Prediktabilitas risiko–return Bitcoin",
