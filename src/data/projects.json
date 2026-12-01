@@ -95,25 +95,99 @@
   },
   {
     "kind": {
-      "en": "Language learning",
-      "id": "Pembelajaran bahasa",
-      "zh": "语言学习"
+      "en": "EdTech / Full-Stack Development",
+      "id": "EdTech / Pengembangan Full Stack",
+      "zh": "EdTech / 全套开发"
     },
     "name": {
-      "en": "English Trainer",
-      "id": "English Trainer",
-      "zh": "English Trainer"
+      "en": "English Trainer — Interactive Language Learning Platform",
+      "id": "Pelatih Bahasa Inggris - Platform Belajar Bahasa Interaktif",
+      "zh": "英语教练 - 交互式语言学习平台"
     },
     "body": {
-      "en": "An installable vocabulary and pronunciation trainer with British IPA, listening exercises and spaced repetition.",
-      "id": "Aplikasi kosakata dan pelafalan dengan transkripsi IPA Inggris, latihan menyimak, dan pengulangan berjeda.",
-      "zh": "可安装的英语词汇与发音练习应用，提供英式音标、听辨练习和间隔复习。"
+      "en": "An interactive English learning platform combining structured vocabulary exercises, gamification, real-time multiplayer, and performance tracking. Built using cost-efficient serverless infrastructure with an emphasis on responsive design, secure authentication, and user experience. The project explores AI-assisted development, resource optimization, and scalable digital product development.",
+      "id": "Sebuah platform pembelajaran bahasa Inggris interaktif yang menggabungkan latihan kata sandi terstruktur, gamification, multiplayer real-time, dan pelacakan kinerja. Dibangun menggunakan infrastruktur serverless yang hemat biaya dengan penekanan pada desain responsif, otentikasi aman, dan pengalaman pengguna.",
+      "zh": "一个互动的英语学习平台,结合了结构化词汇练习,游戏化,实时多人游戏和绩效跟踪,使用低成本的无服务器基础设施,强调响应性设计,安全身份验证和用户体验。"
     },
     "links": [
       {
         "href": "https://github.com/albertkho528/english-trainer",
-        "label": "GitHub"
+        "label": {
+          "en": "GitHub",
+          "id": "GitHub",
+          "zh": "吉普赛"
+        }
+      },
+      {
+        "href": "https://english.albertkho.com",
+        "label": {
+          "en": "Visit site",
+          "id": "Kunjungi situs",
+          "zh": "参观网站"
+        },
+        "primary": true
       }
+    ],
+    "stack": [
+      "TypeScript",
+      "Cloudflare Workers",
+      "Supabase",
+      "PostgreSQL",
+      "WebSockets",
+      "REST API",
+      "OAuth 2.0",
+      "UI/UX Design",
+      "Game Development",
+      "CI/CD",
+      "AI-Assisted Development  Copy tags"
+    ]
+  },
+  {
+    "name": {
+      "en": "Chinese Trainer — Interactive Mandarin Learning Platform",
+      "id": "Pelatih Cina - Platform Pembelajaran Mandarin Interaktif",
+      "zh": "中国教练 - 交互式汉语学习平台"
+    },
+    "kind": {
+      "en": "EdTech / Full-Stack Development",
+      "id": "EdTech / Pengembangan Full Stack",
+      "zh": "EdTech / 全套开发"
+    },
+    "body": {
+      "en": "An interactive Mandarin learning platform designed around structured vocabulary acquisition, gamification, and personalized learning. Built with cost-efficient cloud infrastructure, secure account management, and responsive UI/UX. Future development focuses on classroom management, student performance analytics, adaptive learning, and data-driven recommendations for educators.",
+      "id": "Sebuah platform pembelajaran Mandarin interaktif yang dirancang di sekitar perolehan kata sandi terstruktur, gamifikasi, dan pembelajaran pribadi. Dibangun dengan infrastruktur cloud yang hemat biaya, manajemen akun yang aman, dan UI / UX responsif. pengembangan masa depan berfokus pada manajemen kelas, analisis kinerja siswa, pembelajaran adaptif, dan rekomendasi berbasis data untuk pendidik.",
+      "zh": "一个围绕结构化词汇采集,游戏化和个性化学习而设计的交互式汉语学习平台,采用成本高效的云基础设施,安全的帐户管理和响应式UI/UX。"
+    },
+    "links": [
+      {
+        "href": "https://github.com/albertkho528/chinese-trainer",
+        "label": {
+          "en": "GitHub",
+          "id": "GitHub",
+          "zh": "吉普赛"
+        }
+      },
+      {
+        "href": "https://chinese.albertkho.com",
+        "label": {
+          "en": "Visit site",
+          "id": "Kunjungi situs",
+          "zh": "参观网站"
+        },
+        "primary": true
+      }
+    ],
+    "stack": [
+      "TypeScript",
+      "Cloudflare Workers",
+      "Supabase",
+      "PostgreSQL",
+      "UI/UX Design",
+      "Game Development",
+      "Role-Based Access Control",
+      "Learning Analytics",
+      "CI/CD",
+      "AI-Assisted Development  Copy tags"
     ]
   },
   {
