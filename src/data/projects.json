@@ -105,14 +105,6 @@
     },
     "links": [
       {
-        "href": "https://github.com/albertkho528/english-trainer",
-        "label": {
-          "en": "GitHub",
-          "id": "GitHub",
-          "zh": "吉普赛"
-        }
-      },
-      {
         "href": "https://english.albertkho.com",
         "label": {
           "en": "Visit site",
@@ -153,14 +145,6 @@
       "zh": "一个围绕结构化词汇采集,游戏化和个性化学习而设计的交互式汉语学习平台,采用成本高效的云基础设施,安全的帐户管理和响应式UI/UX。"
     },
     "links": [
-      {
-        "href": "https://github.com/albertkho528/chinese-trainer",
-        "label": {
-          "en": "GitHub",
-          "id": "GitHub",
-          "zh": "吉普赛"
-        }
-      },
       {
         "href": "https://chinese.albertkho.com",
         "label": {
