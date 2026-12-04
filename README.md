@@ -22,3 +22,7 @@ Run `npm run build` to generate the site in `dist/`. Use `npm run preview` to in
 ## Deployment
 
 Use `npm run build` as the build command and `dist` as the output directory. Set `SITE_URL` to the production origin to generate canonical URLs and alternate-language links.
+
+## Repository maintenance
+
+[Contributing](CONTRIBUTING.md) · [Security policy](SECURITY.md) · [Changelog](CHANGELOG.md) · [Rights and licensing](LICENSE)
